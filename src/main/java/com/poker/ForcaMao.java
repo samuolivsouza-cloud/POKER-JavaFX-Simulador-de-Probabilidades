@@ -38,31 +38,6 @@ public class ForcaMao {
         int[] quantidadeValores = calcularQuantidadesValores(mao);
         int[] quantidadeNipes = calcularQuantidadesNipes(mao);
 
-        // TRATAMENTO PARA PRÉ-FLOP / MÃOS COM MENOS DE 5 CARTAS
-        if (mao.size() < 5) {
-            // 1. Checa Par (força 2)
-            for (int i = 12; i >= 0; i--) {
-                if (quantidadeValores[i] == 2) {
-                    int valorPar = i + 2;
-                    this.maiores5Cartas.add(valorPar);
-                    this.maiores5Cartas.add(valorPar);
-                    // Adiciona cartas restantes que existirem
-                    for (int k = 12; k >= 0; k--) {
-                        if (k != i && quantidadeValores[k] > 0) {
-                            this.maiores5Cartas.add(k + 2);
-                        }
-                    }
-                    return 2;
-                }
-            }
-            // 2. Carta Alta (força 1)
-            for (int i = 12; i >= 0; i--) {
-                if (quantidadeValores[i] > 0) {
-                    this.maiores5Cartas.add(i + 2);
-                }
-            }
-            return 1;
-        }
 
         String[] tipos = {"C", "E", "O", "P"};
 
@@ -118,7 +93,7 @@ public class ForcaMao {
                 }
             }
 
-            for (int i = 0; i <= 8; i++) {
+            for (int i = 8; i >= 0; i--) {
                 boolean sequenciaNoFlush = true;
                 for (int j = i; j < i + 5; j++) {
                     if (quantidadeValoresFlush[j] == 0) {

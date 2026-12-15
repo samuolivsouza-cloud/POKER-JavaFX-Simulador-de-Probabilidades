@@ -38,34 +38,35 @@ public class Vencedor {
             return new ArrayList<>();
         }
 
-        ArrayList<Jogador> canditados = new ArrayList<>(jogadores);
+        ArrayList<Jogador> candidatos = new ArrayList<>(jogadores);
+        int maxCartas = 0;
+        for (Jogador j : candidatos) {
+            maxCartas = Math.max(maxCartas, j.getDadosMao().getMaiores5Cartas().size());
+        }
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < maxCartas; i++) {
             int maiorCarta = -1;
 
-            // 1. Acha a maior carta da posição i entre os candidatos atuais
-            for (Jogador jogador : canditados) {
+            for (Jogador jogador : candidatos) {
                 ArrayList<Integer> cartas = jogador.getDadosMao().getMaiores5Cartas();
                 if (i < cartas.size() && cartas.get(i) > maiorCarta) {
                     maiorCarta = cartas.get(i);
                 }
             }
 
-            // 2. Remove com segurança quem não tem a maior carta (substitui o loop de remoção)
             final int pos = i;
             final int maior = maiorCarta;
-            canditados.removeIf(jogador -> {
+            candidatos.removeIf(jogador -> {
                 ArrayList<Integer> cartas = jogador.getDadosMao().getMaiores5Cartas();
                 return pos >= cartas.size() || cartas.get(pos) != maior;
             });
 
-            // Se sobrou apenas 1 vencedor, encerra
-            if (canditados.size() == 1) {
-                return canditados;
+            if (candidatos.size() == 1) {
+                return candidatos;
             }
-        }
+    }
 
-        return canditados;
+    return candidatos;
     }
     public static int compararComDealer(Jogador jogador, Jogador dealer) {
         ForcaMao maoJogador = jogador.getDadosMao();
@@ -89,15 +90,13 @@ public class Vencedor {
             int cartaJ = cartasJogador.get(i);
             int cartaD = cartasDealer.get(i);
 
-            if (cartaJ > cartaD) {
-                return 1; // Jogador ganhou no desempate
-            }
-            if (cartaJ < cartaD) {
-                return -1; // Dealer ganhou no desempate
-            }
+            if (cartaJ > cartaD) return 1;
+            if (cartaJ < cartaD) return -1;
         }
 
-        // 3. Passou pelas 5 cartas e tudo é igual
-        return 0; // Empate
+        if (cartasJogador.size() > cartasDealer.size()) return 1;
+        if (cartasJogador.size() < cartasDealer.size()) return -1;
+
+        return 0;
     }
 }
