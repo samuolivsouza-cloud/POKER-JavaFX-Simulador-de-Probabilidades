@@ -2,6 +2,8 @@
 
 Aplicação desktop em **Java + JavaFX** que simula rodadas de Texas Hold’em, identifica a mão de cada jogador e estima probabilidades pelo **método de Monte Carlo**.
 
+<img width="1097" height="597" alt="image" src="https://github.com/user-attachments/assets/a5d0c0b3-ea52-4886-9c85-10f0769507a7" />
+
 ## 📑 Tópicos
 
 - [Sobre o projeto](#-sobre-o-projeto)
@@ -100,5 +102,5 @@ src/
 ## 👤 Autor
 
 **Samuel Oliveira Souza** 
-**Linkedin** : https://www.linkedin.com/in/samuel-oliveira-souza-b87969228/
-**Github** : https://github.com/samuolivsouza-cloud
+-**Linkedin** : https://www.linkedin.com/in/samuel-oliveira-souza-b87969228/
+-**Github** : https://github.com/samuolivsouza-cloud
